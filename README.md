@@ -4,7 +4,7 @@ GroceryLens is a private commercial project for Android and iOS. Its goal is to 
 
 ## Development status
 
-Home supports local search across six sample prices in CAD. The other three tabs explain what is pending. Scanning and live retailer connections are planned. See [development progress and testing](DEVELOPMENT.md) and [coding guidelines](AGENTS.md).
+Search 30 sample products, compare illustrative CAD offers and manage a shopping list and favourites on this device. City selection is illustrative. Scanning, flyers and live retailer connections are planned. See [development progress and testing](DEVELOPMENT.md) and [coding guidelines](AGENTS.md).
 
 ## Technology
 
@@ -26,5 +26,4 @@ Keep the phone and computer on the same Wi-Fi network. Scan the terminal QR code
 - Photograph products and shelf labels, scan barcodes or search by name.
 - Compare exact matches at nearby stores in Canadian dollars, with price freshness and offer conditions.
 - Browse flyers and discover possible price matches.
-- Build shopping lists and save favourite products.
 - Receive price drop alerts in a later release.

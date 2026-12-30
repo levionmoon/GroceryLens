@@ -1,15 +1,22 @@
 import Icon from '@expo/vector-icons/MaterialCommunityIcons';
 import { useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
-import { sampleCities } from '../data/sampleDeals';
+import { cities } from '../data/cities';
+import { normalize } from '../data/catalogue';
+import { useShopping } from '../state/Shopping';
+import { ProductSearch } from './ProductSearch';
 import { radius, space, touch } from '../theme/tokens';
 import { useColors } from '../theme/useColors';
 import { ThemedText } from './ThemedText';
 
 export function ShoppingLocation() {
   const colors = useColors();
-  const [city, setCity] = useState('');
+  const { data: { city }, dispatch } = useShopping();
+  const [query, setQuery] = useState('');
+  const term = normalize(query);
   const [expanded, setExpanded] = useState(false);
+
+  const matches = expanded ? cities.filter(name => normalize(name).includes(term)) : [];
 
   return (
     <View>
@@ -20,6 +27,7 @@ export function ShoppingLocation() {
         accessibilityHint="Choose a sample city. Prices stay the same."
         onPress={() => {
           Keyboard.dismiss();
+          setQuery('');
           setExpanded(value => !value);
         }}
         style={rowStyle}
@@ -35,14 +43,17 @@ export function ShoppingLocation() {
           <ThemedText variant="detail" tone="secondary">
             Sample cities only. Prices are the same in every city.
           </ThemedText>
-          {sampleCities.map(option => (
+          <ProductSearch label="Search sample cities" value={query} onChange={setQuery} />
+          {!matches.length && <ThemedText>No matching sample cities.</ThemedText>}
+          {matches.map(option => (
             <Pressable
               key={option}
               accessibilityRole="button"
               accessibilityState={{ selected: city === option }}
               style={rowStyle}
               onPress={() => {
-                setCity(option);
+                Keyboard.dismiss();
+                dispatch({ type: 'city', city: option });
                 setExpanded(false);
               }}
             >

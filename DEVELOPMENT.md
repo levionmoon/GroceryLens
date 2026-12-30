@@ -2,7 +2,19 @@
 
 ## Current status
 
-Phase 3A replaces the welcome screen with Home and four Expo Router tabs. Home searches six illustrative CAD offers. Sample city selection lasts for the session and does not verify location or affect prices. The scanner only explains its unavailability. Flyers, Shopping List and Saved show availability messages.
+Phase 3B was reviewed on iPhone. Phase 3A was pushed to master at `d922775`. Prices are illustrative CAD amounts. The 28 sample cities do not change prices or verify location. Scanning and Flyers remain unavailable.
+
+## Phase 3B verification
+
+- Strict TypeScript, ESLint and Expo Doctor (20/20) passed. Both Android and iOS development and production bundles compiled. Simulator smoke checks stopped at device startup due to missing simctl and adb.
+- All 13 automated tests passed with `node --test tests/*.mjs` on Node 26. Coverage includes multi-term search, units, exact offer grouping, savings, list operations, estimates, validation and write failures.
+- The owner confirmed satisfactory catalogue branding, product details and comparisons, list quantity controls, checking and deleting items, saving and unsaving, manual city selection and general interaction smoothness on iPhone. Restart persistence, accessibility, Android and measured performance remain unverified.
+
+## Phase 3B implementation notes
+
+- The 30 products and 42 sample offers join by stable product ID. Search can display a matching retailer. Details always sort all sample offers for that exact identity. Savings compare the lowest and highest sample offer. Unit prices round to cents for display.
+- The list uses the lowest sample price per product and includes checked units until cleared. Custom items have no price and are excluded. Undo restores the most recent removal or cleared batch during the current session.
+- AsyncStorage 2.2.0 stores a versioned list, saved IDs and city. Startup validates before rendering the shopping session. Invalid or unsupported data blocks loading with a retry option and is left intact. Future schema or catalogue ID changes require migration. Failed writes show a retry prompt.
 
 ## Phase 3A verification
 
@@ -20,6 +32,7 @@ Phase 3A replaces the welcome screen with Home and four Expo Router tabs. Home s
 
 ## Completed milestones
 
+- Implemented sample catalogue search, product comparisons, list editing, Saved, city search and local storage.
 - Implemented Home, sample search, city selection and the four tab routes.
 - Configured Expo ESLint and added shared theme tokens, Screen, ThemedText, PrimaryButton and a temporary WelcomeScreen.
 - Verified the starter on a physical iPhone using Expo Go.
@@ -29,7 +42,7 @@ Phase 3A replaces the welcome screen with Home and four Expo Router tabs. Home s
 
 ## Next development task
 
-Continue iPhone checks in Expo Go. Check both themes, larger text, VoiceOver, scrolling, keyboard dismissal and tab switching. Confirm the query and city survive tab changes and that tapping the scanner shows only its availability notice.
+Continue device checks in Expo Go. Compare Dairyland 2% milk in 2 L and 4 L. Save a product, add it to the list, change quantities, edit a custom item, clear checked items and undo. Select a city and reopen the project after fully closing Expo Go to check persistence.
 
 ## Pending milestones
 
@@ -37,7 +50,7 @@ Continue iPhone checks in Expo Go. Check both themes, larger text, VoiceOver, sc
 2. Verify tab behaviour and accessibility on both platforms.
 3. Add real catalogue search, barcode scanning and photo recognition one input method at a time. Verify uncertain matches with the shopper.
 4. Connect authorized store and flyer sources. Validate exact comparisons, offer eligibility and price freshness.
-5. Add flyer browsing, potential price matches, shopping lists and favourites. Defer price drop alerts to a later release.
+5. Add flyer browsing and potential price matching opportunities. Defer price drop alerts to a later release.
 
 ## Known issues and constraints
 

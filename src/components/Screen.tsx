@@ -1,13 +1,13 @@
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { space } from '../theme/tokens';
 import { useColors } from '../theme/useColors';
 
-export function Screen({ children }: PropsWithChildren) {
+export function Screen({ children, footer, detail }: PropsWithChildren<{ detail?: boolean; footer?: ReactNode }>) {
   const colors = useColors();
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1, backgroundColor: colors.background }}>
+    <SafeAreaView edges={detail ? ['bottom', 'left', 'right'] : ['top', 'left', 'right']} style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView
         contentContainerStyle={styles.content}
         automaticallyAdjustKeyboardInsets
@@ -16,6 +16,7 @@ export function Screen({ children }: PropsWithChildren) {
       >
         {children}
       </ScrollView>
+      {footer}
     </SafeAreaView>
   );
 }

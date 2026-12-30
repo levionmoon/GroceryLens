@@ -1,14 +1,14 @@
 import Icon from '@expo/vector-icons/MaterialCommunityIcons';
 import { useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
-import { DealRow } from '../components/DealRow';
-import { ProductSearch } from '../components/ProductSearch';
-import { Screen } from '../components/Screen';
-import { ShoppingLocation } from '../components/ShoppingLocation';
-import { ThemedText } from '../components/ThemedText';
-import { filterDeals, sampleDeals } from '../data/sampleDeals';
-import { radius, space } from '../theme/tokens';
-import { useColors } from '../theme/useColors';
+import { DealRow } from '../../components/DealRow';
+import { ProductSearch } from '../../components/ProductSearch';
+import { Screen } from '../../components/Screen';
+import { ShoppingLocation } from '../../components/ShoppingLocation';
+import { ThemedText } from '../../components/ThemedText';
+import { search } from '../../data/catalogue';
+import { radius, space } from '../../theme/tokens';
+import { useColors } from '../../theme/useColors';
 
 function ScannerNotice() {
   const colors = useColors();
@@ -52,7 +52,7 @@ function ScannerNotice() {
 export default function Home() {
   const colors = useColors();
   const [query, setQuery] = useState('');
-  const results = filterDeals(sampleDeals, query);
+  const results = search(query);
   const searching = query.trim().length > 0;
 
   return (
@@ -74,13 +74,13 @@ export default function Home() {
           <ThemedText variant="caption" tone="primary">Sample prices · CAD</ThemedText>
         </View>
       </View>
-      {results.map(deal => <DealRow key={deal.name} deal={deal} />)}
+      {results.map(({ item, offer }) => <DealRow key={item.id} item={item} offer={offer} />)}
       {results.length === 0 && (
         <View style={styles.empty}>
           <Icon name="magnify" color={colors.secondary} size={32} accessible={false} />
           <ThemedText variant="button" style={styles.center}>No sample products found</ThemedText>
           <ThemedText tone="secondary" style={styles.center}>
-            Try “milk” or a store name, or clear your search to see all six products.
+            Try “milk” or a store name, or clear your search to see all products.
           </ThemedText>
         </View>
       )}

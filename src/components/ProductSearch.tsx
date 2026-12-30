@@ -5,9 +5,9 @@ import { radius, space, touch, typography } from '../theme/tokens';
 import { useColors } from '../theme/useColors';
 import { ThemedText } from './ThemedText';
 
-const label = 'Search groceries or brands';
+type Props = { value: string; onChange: (text: string) => void; label?: string };
 
-export function ProductSearch({ value, onChange }: { value: string; onChange: (text: string) => void }) {
+export function ProductSearch({ value, onChange, label = 'Search groceries or brands' }: Props) {
   const colors = useColors();
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   const [focused, setFocused] = useState(false);
