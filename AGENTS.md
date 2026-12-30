@@ -1,4 +1,36 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# GroceryLens development guidelines
+
+GroceryLens is a private commercial, camera-first grocery price comparison app for Canada. Build for **Android and iOS only**, even where generic Expo instructions mention web. Use mobile-first React Native, Expo SDK 58 and strict TypeScript. Preserve the compatible versions in the lockfile.
+
+## Working with the product owner
+
+- Read [the roadmap and current status](DEVELOPMENT.md) and inspect relevant files before implementation. Reuse working code, preserve existing behaviour and avoid unrelated rewrites.
+- Build and test one feature at a time. Prefer small reusable components, few dependencies and simple architecture. Keep older supported devices responsive.
+- Prefer free tools and minimize operating costs. Get approval before introducing paid services. Avoid forced upgrades. Never run `npm audit fix --force` without explicit approval.
+- Protect credentials, photos, location and other sensitive data. Never commit secrets or environment credentials. Keep private service keys out of the mobile app.
+- Handle errors with clear recovery steps. Design loading, empty and offline states. Guard against accidental taps and duplicate actions.
+- Run relevant checks and report failures, skipped checks and remaining uncertainty. Never claim untested functionality works. Update DEVELOPMENT.md with verified progress only.
+- Keep replies concise. Explain important decisions and trade-offs in plain language for a product owner with limited programming experience.
+
+## Product and interaction design
+
+Let shoppers photograph products and shelf labels, scan barcodes or search manually. Help them find the cheapest exact match nearby, browse flyers, create shopping lists, save favourites and discover potential price matching opportunities. Plan price drop alerts for a later release.
+
+- Home shows GroceryLens branding, the current shopping location with manual selection, product search, a prominent **Scan a Product** button and nearby grocery deals.
+- Bottom tabs in order are **Home**, **Flyers**, **Shopping List** and **Saved**.
+- Aim for a premium, Apple-inspired minimalist interface that is easy to use at any age. Follow system appearance automatically with soft white in light mode, charcoal in dark mode and muted blue as the primary colour.
+- Use scalable native system typography, accessible contrast, comfortable touch targets, rounded corners, consistent spacing and subtle motion. Avoid unnecessary gradients, clutter and excessive decoration.
+
+## Product identity and price accuracy
+
+- Validate brand, product name, weight or volume, package count, variation and UPC or EAN where available. Ask the shopper to confirm uncertain recognition before comparing.
+- Different sizes or pack counts are never exact matches. For example, a two-pack of 500 g bags differs from a single 1 kg bag. Rank only verified exact matches when identifying the cheapest offer.
+- Use automated, authorized retailer and flyer integrations. Do not depend on customer price submissions. Never invent prices or availability. Clearly label sample data and keep it separate from live results.
+- Show CAD prices for the specific store, when each price was checked and any offer conditions. Distinguish regular, promotional and membership prices. Describe price matching as a possibility, never a guarantee.
+
+## Scope of checks
+
+For documentation-only tasks, verify links, content and the file diff. The Expo typecheck, lint and device checks below apply to application changes. Expo lint can automatically install packages when ESLint is missing. If installation is out of scope, report lint as blocked.
 
 ## Expo has changed — do not trust your training data
 
