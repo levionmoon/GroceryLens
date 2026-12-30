@@ -2,6 +2,8 @@ export const palettes = {
   light: {
     background: '#FAFAFA',
     surface: '#FFFFFF',
+    tint: '#E8F0FA',
+    divider: '#DFE4EA',
     text: '#161F2B',
     secondary: '#48596D',
     border: '#788595',
@@ -13,6 +15,8 @@ export const palettes = {
   dark: {
     background: '#121417',
     surface: '#1E242B',
+    tint: '#223449',
+    divider: '#333B45',
     text: '#F5F7FA',
     secondary: '#BAC6D6',
     border: '#798899',
@@ -24,6 +28,11 @@ export const palettes = {
 };
 
 export const typography = {
+  brand: { fontSize: 29, fontWeight: '700', letterSpacing: -0.8 },
+  heading: { fontSize: 22, fontWeight: '700', letterSpacing: -0.4 },
+  price: { fontSize: 18, fontWeight: '700' },
+  detail: { fontSize: 15 },
+  caption: { fontSize: 13, fontWeight: '600' },
   title: { fontSize: 36, fontWeight: '700', letterSpacing: -1 },
   body: { fontSize: 17 },
   button: { fontSize: 17, fontWeight: '600' },
