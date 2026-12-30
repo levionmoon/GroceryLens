@@ -2,7 +2,17 @@
 
 ## Current status
 
-Phase 3B was pushed to master at `1f66b57` after owner review. Phase 4A was reviewed on iPhone. All prices remain illustrative CAD amounts. No verified stores, live prices, scanning or flyers are connected.
+Phase 4A was pushed to master at `3ec196f`. Phase 4B was reviewed on iPhone. Prioritize Nanaimo, BC, followed by Vancouver and other BC markets. Keep the directory and pricing model extensible across Canada.
+
+## Phase 4B implementation and verification
+
+- On 2026-12-30, matched 12 Nanaimo business addresses to City of Nanaimo civic address points. See [branch records](src/data/stores.ts) for licence and GIS sources. Contains information licenced under the [Open Government Licence – Nanaimo](https://www.nanaimo.ca/your-government/maps-data/open-data-catalogue/open-data-catalogue-licence).
+- All five requested branches and seven additional branches resolved. The City lists Save-On-Foods at 6901 Island Highway N as #948 and places #951 at 3200 Island Highway N. The two Woodgrove business coordinates coincide, and the provincial geocoder returned block-level matches. The municipal address layer distinguishes 6801 and 6901. Port Place uses the municipal address 1-650 Terminal Avenue. Coordinates identify addresses, not store entrances.
+- The pilot uses a 12 km coverage zone around the Nanaimo reference point to distinguish an empty radius from unsupported areas. This is a product rule, not a city boundary. Actual in-radius records always take priority. Directory coverage is partial. All distances are straight-line.
+- Map and list use the same preview filter. Apply commits preferences. Cancel discards the preview. Map pins are rounded on placement, while radius changes retain the existing centre. The applied Home list is independent of search and sample prices.
+- No live store offers or inventory are connected. The separate branch query rejects samples, retailer mismatches, unverified and expired offers. All 42 catalogue offers remain illustrative.
+- Expo Image handles cached thumbnails. The seven [original SVG illustrations](assets/products) were created for GroceryLens and depict generic products. Other categories use outline icons. Badges use initials. No third-party logos or photographs were added. Future photos and logo assets require source and usage-rights metadata.
+- TypeScript, Expo lint, project ESLint, Expo Doctor (20/20), and all 26 tests passed. Development and production bundles compiled for both platforms. Production exports included all seven illustrations. Simulator launches were blocked by missing simctl and adb. The owner verified 1, 6, 8 and 12 stores at 2, 5, 10 and 15 km respectively on iPhone, correct addresses and distances, working native directions and satisfactory interaction smoothness. Some illustrations are missing, branding needs work and explicit Home taps should reset search. GPS permission flows, restart persistence, accessibility and Android device testing remain unverified.
 
 ## Phase 4A implementation and verification
 
@@ -52,7 +62,7 @@ Phase 3B was pushed to master at `1f66b57` after owner review. Phase 4A was revi
 
 ## Next development task
 
-Review Phase 4A on iPhone in Expo Go. Verify the previous city and list survive, test manual selection without location permission, compare Cancel with Apply and restart. Test approximate access, denial, disabled services and returning after five minutes. Check map and circle gestures, large text, VoiceOver, both themes and shopping list controls.
+Review Phase 4B on iPhone. Select Nanaimo by city name for repeatable counts. Expect 1 branch at 2 km, 6 at 5 km, 8 at 10 km and 12 at 15 km. Check map markers, overlapping branches in the list, full-screen view, directions, radius expansion, unsupported areas, Cancel and Apply. Verify shopping list and Saved contents are preserved. Review both themes, larger text and VoiceOver.
 
 ## Pending milestones
 

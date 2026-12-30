@@ -10,17 +10,18 @@ type Props = {
   onPress: () => void;
   icon?: ComponentProps<typeof Icon>['name'];
   iconOnly?: boolean;
+  expanded?: boolean;
   disabled?: boolean;
 };
 
-export function Action({ label, onPress, icon, iconOnly, disabled }: Props) {
+export function Action({ label, onPress, icon, iconOnly, expanded, disabled }: Props) {
   const colors = useColors();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       disabled={disabled}
-      accessibilityState={{ disabled }}
+      accessibilityState={{ disabled, expanded }}
       onPress={onPress}
       style={({ pressed }) => ({
         minWidth: touch.minimum, minHeight: touch.minimum, paddingHorizontal: space.sm,

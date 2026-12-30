@@ -1,18 +1,19 @@
 export type Point = { latitude: number; longitude: number };
-export type Store = Point & {
+export type Store = {
   id: string;
   retailerId: string;
   name: string;
   streetAddress: string;
   city: string;
   province: string;
-  postalCode: string;
+  postalCode?: string;
   sourceReference: string;
-  verification: 'verified' | 'unverified';
-};
+} & ((Point & { verification: 'verified'; verifiedOn: string; coordinateSource: string }) |
+  { verification: 'unverified'; latitude?: number; longitude?: number });
 
-// No retailer feed has been connected.
-export const stores: readonly Store[] = [];
+type Verified = Extract<Store, { verification: 'verified' }>;
+export type Match = { store: Verified; distanceKm: number };
+
 
 const radians = (degrees: number) => degrees * Math.PI / 180;
 
@@ -26,8 +27,19 @@ export function straightLineKm(a: Point, b: Point) {
 
 export function nearby(records: readonly Store[], centre: Point, radiusKm: number) {
   return records
-    .filter(store => store.verification === 'verified')
+    .filter((store): store is Verified => store.verification === 'verified' &&
+      Number.isFinite(store.latitude) && Math.abs(store.latitude) <= 90 &&
+      Number.isFinite(store.longitude) && Math.abs(store.longitude) <= 180)
     .map(store => ({ store, distanceKm: straightLineKm(centre, store) }))
     .filter(({ distanceKm }) => distanceKm <= radiusKm)
     .sort((a, b) => a.distanceKm - b.distanceKm);
+}
+
+// A pilot coverage zone, not a municipal boundary. A large search may also reach it from outside.
+export function directory(records: readonly Store[], centre: Point | undefined, radiusKm: number,
+  markets: readonly { centre: Point; reachKm: number }[]) {
+  const matches = centre ? nearby(records, centre, radiusKm) : [];
+  const supported = !!centre && (matches.length > 0 ||
+    markets.some(m => straightLineKm(centre, m.centre) <= m.reachKm));
+  return { supported, matches };
 }

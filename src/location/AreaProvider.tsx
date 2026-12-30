@@ -2,10 +2,11 @@ import { createContext, useContext, useEffect, useRef, useState, type PropsWithC
 import { AppState } from 'react-native';
 import { centres } from '../data/cities';
 import { useShopping } from '../state/Shopping';
+import { useDirectory } from './useDirectory';
 import { detect } from './device';
 import { preference, shouldRefresh, type Failure, type Selection } from './preferences';
 
-type AreaState = {
+type AreaState = ReturnType<typeof useDirectory> & {
   selected?: Selection;
   automatic: boolean;
   radius: number;
@@ -72,8 +73,10 @@ export function AreaProvider({ children }: PropsWithChildren) {
   } else if (!area && city) {
     selected = { mode: 'manual', label: city, centre: centres[city] };
   }
+  const radius = area?.radius ?? 10;
+  const results = useDirectory(selected?.centre, radius);
   return (
-    <Area.Provider value={{ selected, automatic, radius: area?.radius ?? 10, failure, refreshing, apply }}>
+    <Area.Provider value={{ ...results, selected, automatic, radius, failure, refreshing, apply }}>
       {children}
     </Area.Provider>
   );

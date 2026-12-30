@@ -2,6 +2,13 @@
 
 GroceryLens is a private commercial, camera-first grocery price comparison app for Canada. Build for **Android and iOS only**, even where generic Expo instructions mention web. Use mobile-first React Native, Expo SDK 58 and strict TypeScript. Preserve the compatible versions in the lockfile.
 
+## Market rollout and data integrity
+
+- Prioritize Nanaimo, British Columbia. Expand next to Vancouver and other BC markets. Keep models and navigation suitable for nationwide Canadian coverage.
+- Store branch data outside the UI. Record stable IDs, verification date, official address and coordinate sources. Exclude unresolved locations from distance results. Keep straight-line distances distinct from driving distances.
+- Keep branch verification separate from price verification. Never join samples to real branches using retailer names. Use only authorized, current offers for the exact verified store ID.
+- Record provenance and usage rights before adding logos or photographs. Label illustrative assets and retain attribution for municipal data.
+
 ## Premium Product Quality Standards
 
 GroceryLens must deliver a premium consumer experience and remain free for customers. Prioritize quality over development speed. Evaluate every feature for **visual quality, functional correctness, reliability, accessibility, performance and maintainability**.

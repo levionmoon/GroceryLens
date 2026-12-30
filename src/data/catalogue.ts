@@ -11,7 +11,7 @@ export type Product = {
   unit: Unit;
   packCount?: number;
   barcode?: string;
-  imageUri?: string;
+  photo?: { uri: string; source: string; rights: string; description: string };
   sample: boolean;
 };
 

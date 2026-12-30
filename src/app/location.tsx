@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Keyboard, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Keyboard, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Action } from '../components/Action';
 import { AreaMap } from '../components/AreaMap';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -11,8 +11,9 @@ import { normalize } from '../data/catalogue';
 import { centres, cities } from '../data/cities';
 import { useArea } from '../location/AreaProvider';
 import { detect } from '../location/device';
-import { nearby, stores } from '../location/geo';
-import { messages, type Failure, type Selection } from '../location/preferences';
+import { StoreList } from '../components/StoreList';
+import { useDirectory } from '../location/useDirectory';
+import { finishPreview, mapSelection, messages, type Failure, type Selection } from '../location/preferences';
 import { radii } from '../state/storage';
 import { radius, space, touch } from '../theme/tokens';
 import { useColors } from '../theme/useColors';
@@ -23,6 +24,8 @@ export default function LocationScreen() {
   const [preview, setPreview] = useState<Selection>();
   const draft = preview ?? area.selected;
   const [km, setKm] = useState(area.radius);
+  const results = useDirectory(draft?.centre, km);
+  const nextRadius = radii.find(value => value > km);
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setFailure] = useState<Failure>();
@@ -31,6 +34,10 @@ export default function LocationScreen() {
   const leaving = useRef(false);
   const term = normalize(query);
   const matches = term ? cities.filter(city => normalize(city).replace(',', '').includes(term.replace(',', ''))) : [];
+
+  function previewNanaimo() {
+    choose({ mode: 'manual', centre: centres['Nanaimo, BC'], label: 'Nanaimo, BC' });
+  }
 
   function choose(selection: Selection) {
     request.current++;
@@ -57,13 +64,22 @@ export default function LocationScreen() {
     if (leaving.current) return;
     leaving.current = true;
     request.current++;
-    if (apply && draft) area.apply(draft, km);
+    finishPreview(apply, draft, km, area.apply);
     if (router.canGoBack()) router.back();
     else router.replace('/');
   }
 
   return (
-    <Screen detail>
+    <Screen detail footer={
+      <View style={{ paddingHorizontal: space.lg, paddingTop: space.sm }}>
+        <PrimaryButton
+          label="Apply location"
+          disabled={!draft || busy || !!failure || !!term}
+          onPress={() => finish(true)}
+        />
+        <Action label="Cancel" onPress={() => finish(false)} />
+      </View>
+    }>
       <View style={styles.content}>
         <ProductSearch label="Search Canadian cities" value={query} onChange={setQuery} />
         {term && (
@@ -89,8 +105,10 @@ export default function LocationScreen() {
             )}
           </View>
         )}
+        {!draft && !term && <Action label="Preview Nanaimo" onPress={previewNanaimo} />}
         <AreaMap centre={draft?.centre} km={km}
-          move={centre => choose({ mode: 'manual', centre, label: 'Map centre' })} />
+          matches={results.matches} move={point => choose(mapSelection(point))}
+          recenter={current} busy={busy} error={failure && messages[failure]} />
         <View style={styles.summary}>
           <ThemedText variant="heading" accessibilityLiveRegion="polite">
             {draft?.label ?? 'Choose a shopping area'}
@@ -118,15 +136,28 @@ export default function LocationScreen() {
         <ThemedText tone="secondary" variant="detail">
           Straight-line radius, not driving distance. Sample prices don’t change by location.
         </ThemedText>
-        {draft && !nearby(stores, draft.centre, km).length && (
-          <ThemedText variant="detail">No verified store data for this area yet.</ThemedText>
+        {draft && (
+          <>
+            <ThemedText variant="heading" accessibilityLiveRegion="polite">
+              {results.matches.length} {results.matches.length === 1 ? 'store' : 'stores'} within {km} km
+            </ThemedText>
+            {!results.matches.length && (
+              <>
+                <ThemedText variant="detail">
+                  {results.supported ? 'No listed stores inside this radius.' : 'Coverage is limited to Nanaimo, BC.'}
+                </ThemedText>
+                {nextRadius && <Action label={'Expand to ' + nextRadius + ' km'} onPress={() => setKm(nextRadius)} />}
+                {!results.supported && <Action label="Preview Nanaimo" onPress={previewNanaimo} />}
+              </>
+            )}
+            <StoreList matches={results.matches} />
+          </>
         )}
-        <PrimaryButton
-          label="Apply location"
-          disabled={!draft || busy || !!failure || !!term}
-          onPress={() => finish(true)}
-        />
-        <Action label="Cancel" onPress={() => finish(false)} />
+        <ThemedText variant="caption" tone="primary" accessibilityRole="link"
+          onPress={() => Linking.openURL('https://www.nanaimo.ca/your-government/maps-data/open-data-catalogue/open-data-catalogue-licence')
+            .catch(() => Alert.alert('Unable to open the Nanaimo licence'))}>
+          Contains information licenced under the Open Government Licence – Nanaimo.
+        </ThemedText>
         <ThemedText variant="caption" tone="secondary">City centres © GeoNames · CC BY 4.0</ThemedText>
       </View>
     </Screen>

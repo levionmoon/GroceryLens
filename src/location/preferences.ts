@@ -11,10 +11,10 @@ export type Preference = { radius: number } & (
 
 export function preference(selection: Selection, radius: number): Preference {
   if (selection.mode === 'automatic') return { mode: 'automatic', radius };
-  const { latitude, longitude } = selection.centre;
+
   return {
     mode: 'manual', radius, city: selection.label,
-    centre: { latitude: +latitude.toFixed(3), longitude: +longitude.toFixed(3) },
+    centre: selection.centre,
   };
 }
 
@@ -66,4 +66,15 @@ Promise<Selection | Failure> {
   } catch (error) {
     return error instanceof Error && error.message === 'timeout' ? 'timeout' : 'unavailable';
   }
+}
+
+// Round a pin once on placement. Editing the radius must not shift a saved centre.
+export function mapSelection({ latitude, longitude }: Point): Selection {
+  return { mode: 'manual', label: 'Map centre',
+    centre: { latitude: +latitude.toFixed(3), longitude: +longitude.toFixed(3) } };
+}
+
+export function finishPreview(apply: boolean, selection: Selection | undefined, radius: number,
+  commit: (selection: Selection, radius: number) => void) {
+  if (apply && selection) commit(selection, radius);
 }

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cities, centres } from '../src/data/cities.ts';
-import { nearby, straightLineKm, stores } from '../src/location/geo.ts';
+import { stores } from '../src/data/stores.ts';
+import { nearby, straightLineKm } from '../src/location/geo.ts';
 import { locate, preference, shouldRefresh } from '../src/location/preferences.ts';
 import { initial, reduce } from '../src/state/list.ts';
 import { decode, radii } from '../src/state/storage.ts';

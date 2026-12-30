@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
-import { ProductIcon } from '../components/DealRow';
+import { ProductImage } from '../components/ProductImage';
+import { RetailerBadge } from '../components/RetailerBadge';
 import { ProductActions } from '../components/ProductActions';
 import { Screen } from '../components/Screen';
 import { ThemedText } from '../components/ThemedText';
@@ -17,7 +18,10 @@ export default function ProductDetails() {
   return (
     <Screen detail>
       <View style={{ gap: space.md }}>
-        <ProductIcon item={item} large />
+        <View style={{ alignItems: 'center', gap: space.xs }}>
+          <ProductImage item={item} large />
+          {!item.photo && <ThemedText variant="caption" tone="secondary">Product illustration</ThemedText>}
+        </View>
         <View style={{ gap: space.xs }}>
           <ThemedText tone="primary" variant="button">{item.brand}</ThemedText>
           <ThemedText accessibilityRole="header" variant="brand">{item.name}</ThemedText>
@@ -31,14 +35,17 @@ export default function ProductDetails() {
           )}
         </View>
         <ProductActions id={id} />
-        <ThemedText variant="heading" accessibilityRole="header">Sample offers · CAD</ThemedText>
-        <ThemedText variant="detail" tone="secondary">Illustrative prices only. Local prices and stock haven’t been verified.</ThemedText>
+        <ThemedText variant="heading" accessibilityRole="header">Compare sample offers</ThemedText>
+        <ThemedText variant="detail" tone="secondary">No verified branch prices or stock data.</ThemedText>
         {item.offers.map(offer => (
           <View key={offer.retailer} style={{
             flexDirection: 'row', justifyContent: 'space-between', gap: space.sm,
             flexWrap: 'wrap', paddingBottom: space.md, borderBottomWidth: 1, borderColor: colors.divider,
           }}>
-            <ThemedText variant="button">{offer.retailer}</ThemedText>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, flexShrink: 1 }}>
+              <RetailerBadge retailer={offer.retailer} />
+              <ThemedText variant="button" style={{ flexShrink: 1 }}>{offer.retailer}</ThemedText>
+            </View>
             <View style={{ alignItems: 'flex-end', flexShrink: 1 }}>
               <ThemedText variant="price">{money(offer.priceCents)}</ThemedText>
               <ThemedText tone="secondary" variant="detail">{unitPrice(item, offer.priceCents)}</ThemedText>
