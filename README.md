@@ -4,7 +4,7 @@ GroceryLens is a private commercial project for Android and iOS. Its goal is to 
 
 ## Development status
 
-The project currently runs from the Expo starter files `index.ts` and `App.tsx`. Grocery features and live retailer connections are planned. See [development progress and testing](DEVELOPMENT.md) and [coding guidelines](AGENTS.md).
+The temporary welcome screen demonstrates the shared design system. Grocery features and live retailer connections are planned. See [development progress and testing](DEVELOPMENT.md) and [coding guidelines](AGENTS.md).
 
 ## Technology
 
@@ -19,7 +19,7 @@ npm ci
 npm start
 ```
 
-Keep the phone and computer on the same Wi-Fi network. Scan the terminal QR code using Expo Go on Android or Camera on iOS. Expect the starter screen. Press Ctrl+C in the terminal to stop Expo.
+Keep the phone and computer on the same Wi-Fi network. Scan the terminal QR code using Expo Go on Android or Camera on iOS. Expect the GroceryLens welcome screen. Press Ctrl+C in the terminal to stop Expo.
 
 ## Planned features
 

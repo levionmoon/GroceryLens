@@ -2,6 +2,18 @@
 
 GroceryLens is a private commercial, camera-first grocery price comparison app for Canada. Build for **Android and iOS only**, even where generic Expo instructions mention web. Use mobile-first React Native, Expo SDK 58 and strict TypeScript. Preserve the compatible versions in the lockfile.
 
+## Premium Product Quality Standards
+
+GroceryLens must deliver a premium consumer experience and remain free for customers. Prioritize quality over development speed. Evaluate every feature for **visual quality, functional correctness, reliability, accessibility, performance and maintainability**.
+
+- Maintain a consistent, original GroceryLens identity. Use deliberate spacing, typography and alignment. Avoid generic AI-generated UI patterns and visual clutter.
+- Follow native iOS and Android interaction conventions. Give immediate touch feedback, use smooth transitions and respect reduced-motion preferences. Support screen readers and scalable text.
+- Prevent accidental taps and duplicate submissions. Make loading, empty, offline and error states clear, with a useful next step when possible.
+- Never present uncertain product matches as confirmed or outdated prices as current.
+- Optimize rendering, memory, battery and network usage. Clearly distinguish performance goals from measured results and describe the test conditions for any measurements.
+- Avoid unnecessary dependencies and technical debt. Test critical business logic and edge cases. Never hide errors or bypass failing checks.
+- Review changes for regressions before declaring work complete. Keep incomplete or non-functional features out of releases.
+
 ## Working with the product owner
 
 - Read [the roadmap and current status](DEVELOPMENT.md) and inspect relevant files before implementation. Reuse working code, preserve existing behaviour and avoid unrelated rewrites.
