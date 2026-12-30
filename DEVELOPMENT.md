@@ -2,7 +2,17 @@
 
 ## Current status
 
-Phase 3B was reviewed on iPhone. Phase 3A was pushed to master at `d922775`. Prices are illustrative CAD amounts. The 28 sample cities do not change prices or verify location. Scanning and Flyers remain unavailable.
+Phase 3B was pushed to master at `1f66b57` after owner review. Phase 4A was reviewed on iPhone. All prices remain illustrative CAD amounts. No verified stores, live prices, scanning or flyers are connected.
+
+## Phase 4A implementation and verification
+
+- The shopping area screen supports city search, tapping the map, dragging the centre pin and a 2, 5, 10, 15, 25 or 50 km straight-line radius. Default is 10 km. Only Apply changes the shopping preference. Cancel cannot reverse a device permission decision.
+- Foreground detection uses a one-time balanced accuracy fix. Only an explicit current-location request may prompt. Automatic mode checks existing permission at startup and when returning to the foreground, with a five-minute cooldown. City lookup may fail or be approximate. Manual mode does not refresh.
+- Version 1 storage accepts the previous city-only format as manual. An applied area stores mode and radius. Only manual selections retain a centre rounded to three decimal places. Automatic fixes remain in memory. No location history or analytics are added.
+- The [GeoNames dataset](https://download.geonames.org/export/dump/) supplied reference points for the existing 28 cities, adapted from cities15000 and cities5000 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). These are city reference points, not store addresses.
+- Expo Go includes both packages. The native default on iOS uses Apple Maps. Before a standalone Android release, follow [Expo’s Google Maps setup](https://docs.expo.dev/versions/v58.0.0/sdk/map-view/) for a restricted key and package/signing credentials. Review provider costs before enabling services. No key was added.
+- Shopping list rows now separate name and brand from package and variant. Controls, totals and undo remain in place.
+- TypeScript, both lint commands, Expo Doctor (20/20) and 20 automated tests passed. Tests use simulated location inputs. Development and production bundles compiled for Android and iOS. Expo config inspection showed only foreground location permissions. Device launch checks stopped at missing simctl and adb. The owner confirmed iPhone map rendering, visual radius changes at 2 and 10 km, the applied radius on Home and working product search. There were no verified stores to filter. GPS permission scenarios, restart persistence, accessibility and Android remain unverified.
 
 ## Phase 3B verification
 
@@ -42,7 +52,7 @@ Phase 3B was reviewed on iPhone. Phase 3A was pushed to master at `d922775`. Pri
 
 ## Next development task
 
-Continue device checks in Expo Go. Compare Dairyland 2% milk in 2 L and 4 L. Save a product, add it to the list, change quantities, edit a custom item, clear checked items and undo. Select a city and reopen the project after fully closing Expo Go to check persistence.
+Review Phase 4A on iPhone in Expo Go. Verify the previous city and list survive, test manual selection without location permission, compare Cancel with Apply and restart. Test approximate access, denial, disabled services and returning after five minutes. Check map and circle gestures, large text, VoiceOver, both themes and shopping list controls.
 
 ## Pending milestones
 

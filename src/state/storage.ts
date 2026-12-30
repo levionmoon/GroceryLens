@@ -1,9 +1,24 @@
 import type { Data } from './list';
 
+export const radii = [2, 5, 10, 15, 25, 50];
+
+function validArea(area: unknown, cities: string[]) {
+  if (area === undefined) return true; // Phase 3B stored a city only.
+  if (!area || typeof area !== 'object' || !('radius' in area) ||
+      typeof area.radius !== 'number' || !radii.includes(area.radius) || !('mode' in area)) return false;
+  if (area.mode === 'automatic') return Object.keys(area).length === 2;
+  if (area.mode !== 'manual' || !('city' in area) || typeof area.city !== 'string' ||
+      !(cities.includes(area.city) || area.city === 'Map centre') || !('centre' in area)) return false;
+  const p = area.centre;
+  return p && typeof p === 'object' && 'latitude' in p && typeof p.latitude === 'number' &&
+    Math.abs(p.latitude) <= 90 && 'longitude' in p && typeof p.longitude === 'number' &&
+    Math.abs(p.longitude) <= 180;
+}
+
 export function decode(raw: string, known: (id: string) => boolean, cities: string[]): Data {
   const data = JSON.parse(raw);
   const validId = (id: unknown) => typeof id === 'string' && known(id);
-  if (data?.version !== 1 || (data.city !== '' && !cities.includes(data.city)) ||
+  if (data?.version !== 1 || !validArea(data.area, cities) || (data.city !== '' && !cities.includes(data.city)) ||
       !Array.isArray(data.saved) || !data.saved.every(validId) ||
       new Set(data.saved).size !== data.saved.length || !Array.isArray(data.items)) {
     throw new Error('Unsupported or invalid shopping data');

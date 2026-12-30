@@ -4,7 +4,7 @@ GroceryLens is a private commercial project for Android and iOS. Its goal is to 
 
 ## Development status
 
-Search 30 sample products, compare illustrative CAD offers and manage a shopping list and favourites on this device. City selection is illustrative. Scanning, flyers and live retailer connections are planned. See [development progress and testing](DEVELOPMENT.md) and [coding guidelines](AGENTS.md).
+Search 30 sample products, compare illustrative CAD offers and manage a shopping list and favourites on this device. Choose a shopping area manually or use foreground location. Prices remain samples regardless of the selected area. Scanning, flyers and live retailer connections are planned. See [development progress and testing](DEVELOPMENT.md) and [coding guidelines](AGENTS.md).
 
 ## Technology
 

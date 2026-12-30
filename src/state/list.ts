@@ -1,10 +1,12 @@
+import type { Preference } from '../location/preferences';
+
 export type Item = {
   id: string;
   quantity: number;
   done: boolean;
 } & ({ productId: string; name?: never } | { name: string; productId?: never });
 
-export type Data = { version: 1; city: string; saved: string[]; items: Item[] };
+export type Data = { version: 1; area?: Preference; city: string; saved: string[]; items: Item[] };
 export const initial: Data = { version: 1, city: '', saved: [], items: [] };
 
 export const clean = (name: string) => name.trim().replace(/\s+/g, ' ');
@@ -12,6 +14,7 @@ export const sameName = (a: string, b: string) => clean(a).toLowerCase() === cle
 
 export type Action =
   | { type: 'add' | 'save' | 'remove' | 'check'; id: string }
+  | { type: 'area'; area: Preference }
   | { type: 'city'; city: string }
   | { type: 'custom'; id: string; name: string }
   | { type: 'quantity'; id: string; delta: 1 | -1 }
@@ -26,6 +29,8 @@ export function reduce(state: State, action: Action): State {
     data: { ...data, items: next }, removed: undo,
   });
   switch (action.type) {
+    case 'area':
+      return { ...state, data: { ...data, area: action.area, city: '' } };
     case 'city':
       return { ...state, data: { ...data, city: action.city } };
     case 'save':

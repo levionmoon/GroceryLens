@@ -68,12 +68,17 @@ export default function Home() {
       </View>
       <View style={styles.section}>
         <ThemedText accessibilityRole="header" variant="heading" accessibilityLiveRegion="polite">
-          {searching ? `Results (${results.length})` : 'Nearby deals'}
+          {searching ? `Results (${results.length})` : 'Sample deals'}
         </ThemedText>
         <View style={[styles.badge, { backgroundColor: colors.tint }]}>
           <ThemedText variant="caption" tone="primary">Sample prices · CAD</ThemedText>
         </View>
       </View>
+      {!searching && (
+        <ThemedText tone="secondary" variant="detail">
+          No verified store data yet. Sample prices are the same in every area.
+        </ThemedText>
+      )}
       {results.map(({ item, offer }) => <DealRow key={item.id} item={item} offer={offer} />)}
       {results.length === 0 && (
         <View style={styles.empty}>

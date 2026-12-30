@@ -61,9 +61,11 @@ function ListRow({ item }: { item: Item }) {
   const [editing, setEditing] = useState(false);
   const { id, quantity, done } = item;
   const product = item.productId ? byId.get(item.productId) : undefined;
-  const label = product
-    ? [product.brand, product.name, product.variant, size(product)].join(' · ')
+  const title = product
+    ? [product.brand === 'Fresh produce' ? '' : product.brand, product.name].filter(Boolean).join(' ')
     : item.name;
+  const detail = product ? [size(product), product.variant].join(' · ') : '';
+  const label = [title, detail].filter(Boolean).join(', ');
   const cents = product?.offers[0]?.priceCents;
   return (
     <View style={[styles.row, { borderColor: colors.divider }]}>
@@ -78,9 +80,12 @@ function ListRow({ item }: { item: Item }) {
           >
             <Icon name={done ? 'checkbox-marked-circle' : 'checkbox-blank-circle-outline'}
               size={26} color={done ? colors.savings : colors.primary} />
-            <ThemedText variant="button" style={{ flex: 1, textDecorationLine: done ? 'line-through' : 'none' }}>
-              {label}
-            </ThemedText>
+            <View style={{ flex: 1, gap: space.xs }}>
+              <ThemedText variant="button" style={{ textDecorationLine: done ? 'line-through' : 'none' }}>
+                {title}
+              </ThemedText>
+              {!!detail && <ThemedText variant="detail" tone="secondary">{detail}</ThemedText>}
+            </View>
           </Pressable>
           <ThemedText variant="detail" tone="secondary">
             {cents === undefined ? 'No price · excluded from estimate' :
